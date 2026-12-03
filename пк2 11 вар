@@ -1,0 +1,19 @@
+import nltk
+from nltk.corpus import gutenberg
+from nltk import pos_tag, RegexpParser
+nltk.download('gutenberg', quiet=True)
+nltk.download('punkt', quiet=True)
+nltk.download('punkt_tab', quiet=True)
+nltk.download('averaged_perceptron_tagger_eng') #скачали и подключили ресурсы
+
+sents = gutenberg.sents('chesterton-brown.txt') [3:8]
+grammar = "NP: {<DT>?<JJ>*<NN.*>+}" # им.группы с необязательным артиклем, прил. и сущ.
+parser = RegexpParser(grammar)
+print("Найденные им.группы:")
+
+for sente in sents: #каждое предложение
+    tagged = pos_tag(sent)
+    tree = parser.parse(tagged)
+
+    for subtree in tree.subtrees(filter=lambda t: t.label() == "NP"):
+         print(" ".join(word for word, tag in subtree.leaves())) 
